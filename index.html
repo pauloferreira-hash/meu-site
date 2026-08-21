@@ -1,0 +1,39 @@
+<body>
+    <!-- 1. Link de salto para o conteúdo principal -->
+    <a href="#conteudo-principal" class="skip-link">Ir para o conteúdo principal</a>
+
+    <header>
+        <h1>Música Clássica: Arte e Tradição</h1>
+        <p>Explore a anatomia das partituras e os grandes mestres da história</p>
+    </header>
+
+    <!-- 2. ID no main para o skip link -->
+    <main id="conteudo-principal" class="container">
+        
+        <!-- Conteúdo dos cards... -->
+
+        <section class="card">
+            <h2>Grandes Compositores e suas Obras</h2>
+            <!-- 3. Instrução inclusiva (evita depender só do termo "Clique") -->
+            <p><em>Selecione ou ative o nome de um compositor para expandir a lista de obras e ouvir um trecho.</em></p>
+
+            <div class="compositores-lista">
+                <details class="compositor-item">
+                    <summary>Johann Sebastian Bach (Barroco)</summary>
+                    <div class="obras-conteudo">
+                        <div class="obra-player">
+                            <p><strong>Tocata e Fuga em Ré Menor, BWV 565</strong></p>
+                            <!-- 4. Rótulo acessível no player e contexto textual -->
+                            <audio controls aria-label="Tocata e Fuga em Ré Menor de Bach" src="..."></audio> 
+                            <p class="transcricao-audio"><small>Descrição: Peça dramática para órgão, célebre por sua introdução em frases descendentes marcantes.</small></p>
+                        </div>
+                    </div>
+                </details>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 - Desenvolvido para Amantes da Música Clássica</p>
+    </footer>
+</body>
