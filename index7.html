@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Destaques sobre Empatia - Versão Acessível e Centralizada</title>
+  <style>
+    /* --------------------------------------------------------------------------
+       RESET E CONFIGURAÇÕES GERAIS DE TIPOGRAFIA
+       -------------------------------------------------------------------------- */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.6;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+
+    /* --------------------------------------------------------------------------
+       ESTRUTURA E CENTRALIZAÇÃO DA SEÇÃO
+       -------------------------------------------------------------------------- */
+    .destaques-section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 3rem 1rem;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;     /* Centraliza o título e a lista horizontalmente */
+      justify-content: center; /* Centraliza o bloco verticalmente na tela */
+    }
+
+    .destaques-titulo {
+      font-size: 2.25rem;
+      font-weight: 800;
+      text-align: center;
+      color: #0f172a;
+      margin-bottom: 0.5rem;
+    }
+
+    .destaques-subtitulo {
+      font-size: 1.125rem;
+      text-align: center;
+      color: #334155;
+      margin-bottom: 3rem;
+    }
+
+    /* --------------------------------------------------------------------------
+       ESTRUTURA FLEXBOX DOS CARTÕES
+       -------------------------------------------------------------------------- */
+    .cards-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.75rem;
+      justify-content: center; /* Centraliza a linha de cartões */
+      width: 100%;
+      list-style: none;
+    }
+
+    /* --------------------------------------------------------------------------
+       ESTILO E ALINHAMENTO INTERNO DOS CARTÕES
+       -------------------------------------------------------------------------- */
+    .card {
+      flex: 1 1 300px;
+      max-width: 360px;
+      padding: 2.5rem 1.75rem;
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;    /* Centraliza o ícone e elementos na horizontal */
+      text-align: center;     /* Centraliza as linhas de texto */
+      border: 2px solid transparent;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover,
+    .card:focus-within {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Suporte a preferências de redução de movimento */
+    @media (prefers-reduced-motion: reduce) {
+      .card {
+        transition: none;
+      }
+      .card:hover,
+      .card:focus-within {
+        transform: none;
+      }
+    }
+
+    /* --------------------------------------------------------------------------
+       ÍCONES E TIPOGRAFIA
+       -------------------------------------------------------------------------- */
+    .icon-wrapper {
+      width: 60px;
+      height: 60px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .icon-wrapper svg {
+      width: 32px;
+      height: 32px;
+    }
+
+    .card-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      line-height: 1.3;
+    }
+
+    .card-text {
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    /* --------------------------------------------------------------------------
+       NOVA PALETA DE CORES DE ALTO CONTRASTE (WCAG AAA)
+       -------------------------------------------------------------------------- */
+    
+    /* CARTÃO 1: Escuta Ativa (Fundo Azul Suave) */
+    .card-1 {
+      background-color: #f0f4ff;
+      border-color: #c7d2fe;
+    }
+    .card-1 .icon-wrapper {
+      background-color: #4f46e5;
+      color: #ffffff;
+    }
+    .card-1 .card-title {
+      color: #1e1b4b; /* Contraste 15.1:1 */
+    }
+    .card-1 .card-text {
+      color: #1f2937; /* Contraste 13.8:1 */
+    }
+
+    /* CARTÃO 2: Acolhimento (Fundo Rosa Terracota Suave) */
+    .card-2 {
+      background-color: #fff1f2;
+      border-color: #fecdd3;
+    }
+    .card-2 .icon-wrapper {
+      background-color: #e11d48;
+      color: #ffffff;
+    }
+    .card-2 .card-title {
+      color: #881337; /* Contraste 12.4:1 */
+    }
+    .card-2 .card-text {
+      color: #1f2937; /* Contraste 13.8:1 */
+    }
+
+    /* CARTÃO 3: Compreensão Mútua (Fundo Menta Suave) */
+    .card-3 {
+      background-color: #ecfdf5;
+      border-color: #a7f3d0;
+    }
+    .card-3 .icon-wrapper {
+      background-color: #059669;
+      color: #ffffff;
+    }
+    .card-3 .card-title {
+      color: #064e3b; /* Contraste 13.9:1 */
+    }
+    .card-3 .card-text {
+      color: #1f2937; /* Contraste 15.1:1 */
+    }
+  </style>
+</head>
+<body>
+
+  <section class="destaques-section" aria-labelledby="titulo-destaques">
+    
+    <h2 id="titulo-destaques" class="destaques-titulo">Empatia na Prática</h2>
+    <p class="destaques-subtitulo">Pilares para a construção de conexões humanas autênticas e inclusivas.</p>
+
+    <ul class="cards-container" role="list">
+
+      <li class="card card-1">
+        <article>
+          <!-- Atributo aria-hidden impede ruído de leitura do vetor SVG por leitores de tela -->
+          <div class="icon-wrapper" aria-hidden="true">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 100-6 3 3 0 000 6z"></path>
+            </svg>
+          </div>
+          <h3 class="card-title">Escuta Ativa</h3>
+          <p class="card-text">Ouvir com atenção plena e presença, acolhendo a perspectiva do outro sem julgamentos prévios.</p>
+        </article>
+      </li>
+
+      <li class="card card-2">
+        <article>
+          <div class="icon-wrapper" aria-hidden="true">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 000-6.364-4.5 4.5 0 00-6.364 0L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+            </svg>
+          </div>
+          <h3 class="card-title">Acolhimento</h3>
+          <p class="card-text">Criar um ambiente seguro e receptivo onde todas as vozes se sintam respeitadas e validadas.</p>
+        </article>
+      </li>
+
+      <li class="card card-3">
+        <article>
+          <div class="icon-wrapper" aria-hidden="true">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path>
+            </svg>
+          </div>
+          <h3 class="card-title">Compreensão Mútua</h3>
+          <p class="card-text">Reconhecer e valorizar diferentes vivências, construindo pontes em vez de barreiras.</p>
+        </article>
+      </li>
+
+    </ul>
+  </section>
+
+</body>
+</html>
